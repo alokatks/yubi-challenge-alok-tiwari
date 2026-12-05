@@ -35,6 +35,6 @@ public record CashFlow(
     }
 
     public BigDecimal totalAmount() {
-        return couponAmount.add(principalAmount, MathContexts.DECIMAL128);
+        return couponAmount.add(principalAmount);
     }
 }
