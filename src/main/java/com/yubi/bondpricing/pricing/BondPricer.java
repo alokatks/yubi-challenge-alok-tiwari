@@ -52,14 +52,28 @@ public final class BondPricer {
         BigDecimal dirtySum = BigDecimal.ZERO;
         BigDecimal weightedSum = BigDecimal.ZERO;
 
-        BigDecimal df = BigDecimalMath.pow(onePlusR, schedule.exponent(0).negate(), WORK_MC);
+        BigDecimal lnOnePlusR = null;
+        BigDecimal e0 = schedule.exponent(0);
+        if (e0.stripTrailingZeros().scale() > 0) {
+            lnOnePlusR = BigDecimalMath.ln(onePlusR, WORK_MC);
+        }
+        BigDecimal df = lnOnePlusR != null
+                ? BigDecimalMath.powWithLn(onePlusR, lnOnePlusR, e0.negate(), WORK_MC)
+                : BigDecimalMath.pow(onePlusR, e0.negate(), WORK_MC);
+
         for (int k = 0; k < n; k++) {
             if (k > 0) {
                 BigDecimal delta = schedule.deltaExponent(k);
                 if (delta.compareTo(BigDecimal.ONE) == 0) {
                     df = df.multiply(invOnePlusR, WORK_MC);
                 } else {
-                    df = df.multiply(BigDecimalMath.pow(onePlusR, delta.negate(), WORK_MC), WORK_MC);
+                    if (lnOnePlusR == null && delta.stripTrailingZeros().scale() > 0) {
+                        lnOnePlusR = BigDecimalMath.ln(onePlusR, WORK_MC);
+                    }
+                    BigDecimal stepDf = lnOnePlusR != null
+                            ? BigDecimalMath.powWithLn(onePlusR, lnOnePlusR, delta.negate(), WORK_MC)
+                            : BigDecimalMath.pow(onePlusR, delta.negate(), WORK_MC);
+                    df = df.multiply(stepDf, WORK_MC);
                 }
             }
             BigDecimal pv = schedule.amount(k).multiply(df, WORK_MC);

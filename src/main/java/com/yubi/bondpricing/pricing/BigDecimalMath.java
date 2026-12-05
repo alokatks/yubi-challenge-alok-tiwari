@@ -149,6 +149,27 @@ public final class BigDecimalMath {
         return intPowVal.multiply(fracPowVal, workMc).round(mc);
     }
 
+    /**
+     * Computes {@code base^exponent} reusing a precomputed {@code ln(base)} across multiple exponents.
+     */
+    public static BigDecimal powWithLn(
+            BigDecimal base, BigDecimal lnBase, BigDecimal exponent, MathContext mc) {
+        if (exponent.compareTo(BigDecimal.ZERO) == 0 || base.compareTo(BigDecimal.ONE) == 0) {
+            return BigDecimal.ONE;
+        }
+        BigDecimal stripped = exponent.stripTrailingZeros();
+        if (stripped.scale() <= 0) {
+            return intPow(base, stripped.intValueExact(), mc);
+        }
+        MathContext workMc = new MathContext(mc.getPrecision() + 10, RoundingMode.HALF_EVEN);
+        BigDecimal[] parts = exponent.divideAndRemainder(BigDecimal.ONE);
+        int intPart = parts[0].intValueExact();
+        BigDecimal fracPart = parts[1];
+        BigDecimal intPowVal = intPow(base, intPart, workMc);
+        BigDecimal fracPowVal = exp(fracPart.multiply(lnBase, workMc), workMc);
+        return intPowVal.multiply(fracPowVal, workMc).round(mc);
+    }
+
     public static BigDecimal intPow(BigDecimal base, int exponent, MathContext mc) {
         if (exponent == 0) {
             return BigDecimal.ONE;
