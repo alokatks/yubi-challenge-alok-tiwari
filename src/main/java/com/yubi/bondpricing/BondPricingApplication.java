@@ -1,6 +1,7 @@
 package com.yubi.bondpricing;
 
 import com.yubi.bondpricing.cli.BenchmarkRunner;
+import com.yubi.bondpricing.cli.CliRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -14,7 +15,7 @@ public class BondPricingApplication {
 
     public static void main(String[] args) {
         if (args.length > 0 && "cli".equalsIgnoreCase(args[0])) {
-            System.out.println("Yubi Bond Pricing Engine CLI initialized.");
+            CliRunner.run();
             return;
         }
         if (args.length > 0 && "bench".equalsIgnoreCase(args[0])) {
