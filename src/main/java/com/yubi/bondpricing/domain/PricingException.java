@@ -8,4 +8,8 @@ public class PricingException extends BondPricingException {
     public PricingException(String message) {
         super("PRICING_ERROR", message);
     }
+
+    public PricingException(String message, Throwable cause) {
+        super("PRICING_ERROR", message, cause);
+    }
 }

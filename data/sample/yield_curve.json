@@ -1,0 +1,12 @@
+[
+  {"tenorYears": 0.25, "rate": 0.0425},
+  {"tenorYears": 0.50, "rate": 0.0440},
+  {"tenorYears": 1.00, "rate": 0.0465},
+  {"tenorYears": 2.00, "rate": 0.0490},
+  {"tenorYears": 3.00, "rate": 0.0510},
+  {"tenorYears": 5.00, "rate": 0.0545},
+  {"tenorYears": 7.00, "rate": 0.0575},
+  {"tenorYears": 10.00, "rate": 0.0610},
+  {"tenorYears": 20.00, "rate": 0.0645},
+  {"tenorYears": 30.00, "rate": 0.0660}
+]
